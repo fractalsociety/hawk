@@ -603,7 +603,10 @@ main(int argc, char *argv[])
 	printf("degree  kg(ms)   sd(us)   sf(us)   vv(us)   vf(us)\n");
 	fflush(stdout);
 
-	for (unsigned logn = 8; logn <= 10; logn++) {
+	#ifndef HAWK_MAX_LOGN
+#define HAWK_MAX_LOGN 10
+#endif
+	for (unsigned logn = 8; logn <= HAWK_MAX_LOGN; logn++) {
 		test_speed_hawk(logn, threshold);
 	}
 

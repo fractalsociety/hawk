@@ -632,7 +632,7 @@ Hawk_keygen(unsigned logn,
 	if (tmp_len < 7) {
 		return -1;
 	}
-	if (logn < 2 || logn > 10) {
+	if (logn < 2 || logn > HAWK_MAX_LOGN) {
 		return -1;
 	}
 	uintptr_t utmp1 = (uintptr_t)tmp;

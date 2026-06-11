@@ -115,7 +115,7 @@ fxr_div_x4(__m256i yn, __m256i yd)
 /*
  * Primitive 2048-th roots of unity, in the proper order for FFT.
  */
-static const fxc GM_TAB[1024] = {
+static const fxc GM_TAB[1 << HAWK_MAX_LOGN] = {
 	FXC(          4294967296ull,                    0ull),
 	FXC(                   0ull,           4294967296ull),
 	FXC(          3037000500ull,           3037000500ull),
@@ -628,6 +628,7 @@ static const fxc GM_TAB[1024] = {
 	FXC(18446744070691242971ull,           3055578014ull),
 	FXC(            26353424ull,           4294886444ull),
 	FXC(18446744069414665172ull,             26353424ull),
+#if HAWK_MAX_LOGN >= 10
 	FXC(          4294947083ull,             13176774ull),
 	FXC(18446744073696374842ull,           4294947083ull),
 	FXC(          3027668821ull,           3046303593ull),
@@ -1140,6 +1141,8 @@ static const fxc GM_TAB[1024] = {
 	FXC(18446744070681882795ull,           3046303593ull),
 	FXC(            13176774ull,           4294947083ull),
 	FXC(18446744069414604533ull,             13176774ull)
+
+#endif // HAWK_MAX_LOGN >= 10
 };
 
 #if NTRUGEN_AVX2

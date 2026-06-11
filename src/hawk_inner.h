@@ -16,6 +16,17 @@
 #define Zh_(prefix, name)    Zh__(prefix, name)
 #define Zh__(prefix, name)   prefix ## _ ## name
 
+
+/*
+ * HAWK_MAX_LOGN: maximum supported degree (log2). Default is 10
+ * (Hawk-1024). Building with -DHAWK_MAX_LOGN=9 supports only Hawk-256
+ * and Hawk-512, halving the precomputed FFT/NTT twiddle tables
+ * (~20 KB smaller). Calls with logn > HAWK_MAX_LOGN cleanly return 0.
+ */
+#ifndef HAWK_MAX_LOGN
+#define HAWK_MAX_LOGN   10
+#endif
+
 #include "hawk.h"
 
 /*

@@ -1502,7 +1502,7 @@ sign_finish_inner(unsigned logn, int use_shake,
 	if (tmp_len < 7) {
 		return 0;
 	}
-	if (logn < 8 || logn > 10) {
+	if (logn < 8 || logn > HAWK_MAX_LOGN) {
 		return 0;
 	}
 	uintptr_t utmp1 = (uintptr_t)tmp;

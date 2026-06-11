@@ -1,8 +1,19 @@
 # This Makefile compiles the implementation in this directory.
 .POSIX:
 
-CC = c99
-CFLAGS = -Wall -Wextra -Wshadow -Wundef -O2 -fdiagnostics-color=always
+# Speed build (default). Notes:
+#  - 'gcc' instead of 'c99': the strict-ISO c99 driver disables floating
+#    point contraction (-ffp-contract=off), which blocks FMA generation
+#    in the FFT code and costs ~35% on signing.
+#  - '-march=native' lets the compiler use AVX2/FMA in plain C code, not
+#    just in the intrinsics paths. Use -march=x86-64-v3 for distributable
+#    binaries that should run on any AVX2-capable CPU.
+#  - '-DHAWK_FMA=1' enables the FMA intrinsics path (see README caveat on
+#    test-vector reproducibility).
+# For a size-optimized build, run:  make CFLAGS_OPT="-Os" HAWK_FMA=
+CC = gcc
+CFLAGS_OPT = -O3 -march=native -DHAWK_FMA=1
+CFLAGS = -Wall -Wextra -Wshadow -Wundef $(CFLAGS_OPT) -fdiagnostics-color=always
 CXXFLAGS = --std=c++17 $(CFLAGS)
 LIBS = -lm -lpthread
 

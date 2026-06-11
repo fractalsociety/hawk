@@ -261,7 +261,7 @@ Zh(keygen)(unsigned logn, void *restrict priv, void *restrict pub,
 	hawk_rng rng, void *restrict rng_context,
 	void *restrict tmp, size_t tmp_len)
 {
-	if (logn < 8 || logn > 10) {
+	if (logn < 8 || logn > HAWK_MAX_LOGN) {
 		return 0;
 	}
 	size_t n = (size_t)1 << logn;
